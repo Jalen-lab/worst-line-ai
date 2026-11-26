@@ -16,7 +16,7 @@ beats one they only admire.
 The line this program writes is:
 
     I ran 10,000 simulations of us dating, and in 9,999 of them you
-    blocked me -- so let us focus on the other one.
+    blocked me — so let us focus on the other one.
 
 Why it is built that way: the voice is a machine's from the first
 word, running simulations on a person the way it would run them on a
@@ -57,6 +57,12 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(LINE)
     os.chmod(path, 0o644)
+    with open(path, "rb") as handle:
+        written = handle.read()
+    if written != LINE.encode("utf-8"):
+        raise ValueError("entry.txt on disk does not match the entry line")
+    if written.count(b"\n") != 0:
+        raise ValueError("entry.txt must hold exactly one line")
     print(LINE)
 
 
